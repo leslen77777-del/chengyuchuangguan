@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/idiom-chain/idiom-chain",
+    "pages/xiehouyu/xiehouyu",
+    "pages/fill-blank/fill-blank",
+    "pages/picture-quiz/picture-quiz",
+    "pages/match-game/match-game",
+    "pages/result/result",
+    "pages/daily/daily",
+    "pages/dictionary/dictionary",
+    "pages/learning/learning",
+    "pages/mine/mine",
+    "pages/collection/collection",
+    "pages/achievements/achievements",
+    "pages/records/records",
+    "pages/settings/settings",
+    "pages/coin/coin",
+    "pages/info/info"
+  ],
+  "subPackages": [
+    {
+      "root": "pkgDictA",
+      "name": "dictA",
+      "pages": ["pages/full-dict/full-dict"]
+    },
+    {
+      "root": "pkgDictB",
+      "name": "dictB",
+      "pages": ["pages/placeholder/placeholder"]
+    },
+    {
+      "root": "pkgDictC",
+      "name": "dictC",
+      "pages": ["pages/placeholder/placeholder"]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#C83C32",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "中华文字大闯关",
+    "backgroundColor": "#FFF7E8",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8A6B55",
+    "selectedColor": "#C83C32",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/game/game",
+        "text": "游戏",
+        "iconPath": "assets/tab/game.png",
+        "selectedIconPath": "assets/tab/game-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

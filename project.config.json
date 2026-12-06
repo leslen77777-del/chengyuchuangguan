@@ -1,0 +1,74 @@
+{
+  "description": "中华文字大闯关 - 微信原生小程序",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": ".workbuddy",
+        "type": "folder"
+      },
+      {
+        "value": "tools",
+        "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "data/idioms.json",
+        "type": "file"
+      },
+      {
+        "value": "data/xiehouyu.json",
+        "type": "file"
+      },
+      {
+        "value": "data/picture-quiz.json",
+        "type": "file"
+      },
+      {
+        "value": "data/levels.json",
+        "type": "file"
+      },
+      {
+        "value": "data/achievements.json",
+        "type": "file"
+      },
+      {
+        "value": "md",
+        "type": "suffix"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "appid": "wxe22c2f60ba2aae17",
+  "projectname": "zhonghua-word-game",
+  "miniprogramRoot": "./",
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}
