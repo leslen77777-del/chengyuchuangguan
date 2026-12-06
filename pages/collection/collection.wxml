@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">我的收藏</view>
+        <view class="hero-subtitle">收藏成语，复习错题</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="row gap-12" style="margin-top:24rpx;">
+    <view class="chip {{tab === 'idioms' ? 'chip-active' : ''}}" data-tab="idioms" bindtap="setTab">收藏成语 {{idiomList.length}}</view>
+    <view class="chip {{tab === 'wrong' ? 'chip-active' : ''}}" data-tab="wrong" bindtap="setTab">错题本 {{wrongList.length}}</view>
+  </view>
+
+  <view wx:if="{{tab === 'idioms'}}" class="card" style="margin-top:24rpx;">
+    <view wx:if="{{idiomList.length === 0}}" class="empty-tip">还没有收藏成语，去词典里收藏吧。</view>
+    <view wx:for="{{idiomList}}" wx:key="word" class="list-row">
+      <view data-word="{{item.word}}" bindtap="goDetail">
+        <view class="bold" style="font-size:32rpx;">{{item.word}}</view>
+        <view class="muted">{{item.pinyin}} · {{item.explanation}}</view>
+      </view>
+      <view class="remove-btn" data-word="{{item.word}}" bindtap="removeCollect">取消</view>
+    </view>
+  </view>
+
+  <view wx:else class="card" style="margin-top:24rpx;">
+    <view wx:if="{{wrongList.length === 0}}" class="empty-tip">还没有错题记录，继续保持！</view>
+    <view wx:for="{{wrongList}}" wx:key="front" class="list-row wrong-row">
+      <view class="bold">{{item.front}}——{{item.answer}}</view>
+      <view class="muted">你的答案：{{item.selected}}</view>
+      <view class="muted">{{item.explanation}}</view>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

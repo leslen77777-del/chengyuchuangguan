@@ -1,0 +1,173 @@
+.daily-date {
+  color: #8a6b55;
+  font-size: 24rpx;
+}
+
+.daily-word {
+  margin-top: 12rpx;
+  color: #c83c32;
+  font-size: 72rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+}
+
+.daily-pinyin {
+  margin-top: 6rpx;
+  color: #b08a4a;
+  font-size: 30rpx;
+  letter-spacing: 2rpx;
+}
+
+.detail-text {
+  margin-top: 10rpx;
+  color: #6b503d;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.detail-word {
+  color: #c83c32;
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.flash-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360rpx;
+  margin-top: 24rpx;
+  padding: 40rpx 28rpx;
+  border: 2rpx solid #eadbc6;
+  border-radius: 28rpx;
+  background: linear-gradient(160deg, #fffdf8, #fdf3e2);
+  box-shadow: 0 12rpx 32rpx rgba(160, 110, 60, 0.12);
+  text-align: center;
+}
+
+.flash-front,
+.flash-back {
+  width: 100%;
+}
+
+.flash-word {
+  color: #c83c32;
+  font-size: 88rpx;
+  font-weight: 700;
+  letter-spacing: 10rpx;
+}
+
+.flash-pinyin {
+  margin-top: 12rpx;
+  color: #b08a4a;
+  font-size: 30rpx;
+}
+
+.flash-tip {
+  margin-top: 40rpx;
+  color: #a98a70;
+  font-size: 24rpx;
+}
+
+.flash-word-small {
+  color: #c83c32;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.flash-explain {
+  margin-top: 20rpx;
+  color: #6b503d;
+  font-size: 28rpx;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.flash-example {
+  margin-top: 16rpx;
+  color: #9b7b62;
+  font-size: 24rpx;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* A-Z 字母网格：全部字母一次显示，不再横向滚动 */
+.initial-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.initial-cell {
+  display: flex;
+  min-width: 96rpx;
+  flex: 1 0 96rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 4rpx;
+  border: 2rpx solid #eadbc6;
+  border-radius: 16rpx;
+  background: #fffdf8;
+}
+
+.initial-cell-active {
+  border-color: #c83c32;
+  background: #c83c32;
+}
+
+.initial-cell-disabled {
+  opacity: 0.45;
+}
+
+.initial-letter {
+  color: #8a6b55;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.initial-count {
+  margin-top: 2rpx;
+  color: #b99a80;
+  font-size: 18rpx;
+}
+
+.initial-cell-active .initial-letter,
+.initial-cell-active .initial-count {
+  color: #ffffff;
+}
+
+/* 搜索结果列表 */
+.result-row {
+  position: relative;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-word {
+  color: #553728;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.result-fav {
+  position: absolute;
+  top: 20rpx;
+  right: 0;
+  color: #c8902c;
+  font-size: 20rpx;
+}
+
+.dict-row {
+  position: relative;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.dict-row:last-child {
+  border-bottom: none;
+}

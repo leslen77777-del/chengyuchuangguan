@@ -1,0 +1,103 @@
+.search-input {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 28rpx;
+  border: 2rpx solid #eadbc6;
+  border-radius: 22rpx;
+  background: #fffdf8;
+  font-size: 30rpx;
+}
+
+/* A-Z 字母网格：全部字母一次显示 */
+.initial-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.initial-cell {
+  display: flex;
+  min-width: 96rpx;
+  flex: 1 0 96rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 4rpx;
+  border: 2rpx solid #eadbc6;
+  border-radius: 16rpx;
+  background: #fffdf8;
+}
+
+.initial-cell-active {
+  border-color: #c83c32;
+  background: #c83c32;
+}
+
+.initial-cell-disabled {
+  opacity: 0.45;
+}
+
+.initial-letter {
+  color: #8a6b55;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.initial-count {
+  margin-top: 2rpx;
+  color: #b99a80;
+  font-size: 18rpx;
+}
+
+.initial-cell-active .initial-letter,
+.initial-cell-active .initial-count {
+  color: #ffffff;
+}
+
+.dict-row {
+  position: relative;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.dict-row:last-child {
+  border-bottom: none;
+}
+
+.fav-mark {
+  position: absolute;
+  top: 22rpx;
+  right: 0;
+  color: #c8902c;
+  font-size: 20rpx;
+}
+
+.detail-card {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.detail-word {
+  color: #c83c32;
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.detail-text {
+  margin-top: 10rpx;
+  color: #6b503d;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.load-tip {
+  margin-top: 14rpx;
+  color: #b08a4a;
+  font-size: 24rpx;
+}
+
+.load-error {
+  margin-top: 12rpx;
+  color: #c83c32;
+  font-size: 24rpx;
+}

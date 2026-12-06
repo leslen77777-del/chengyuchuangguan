@@ -1,0 +1,131 @@
+.game-entry {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(85, 55, 40, 0.08);
+}
+
+.learning-entry {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(120deg, #fff4e2, #ffe9d6);
+  border: 2rpx solid #f0d3a8;
+}
+
+.learning-icon {
+  display: flex;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #c83c32;
+  color: #ffffff;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.game-entry + .game-entry {
+  margin-top: 20rpx;
+}
+
+.entry-icon {
+  display: flex;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #fff2d8;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.entry-icon.green {
+  background: #e7f3ec;
+}
+
+.entry-icon.orange {
+  background: #fff0e0;
+  color: #d97706;
+}
+
+.kid-tip {
+  margin: -4rpx 0 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #fff0e0;
+  color: #b45309;
+  font-size: 25rpx;
+}
+
+.entry-body {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.entry-body .bold {
+  font-size: 32rpx;
+}
+
+.entry-body .muted {
+  margin-top: 8rpx;
+}
+
+.entry-arrow {
+  color: #c83c32;
+  font-size: 40rpx;
+}
+
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.quick-item {
+  width: calc(50% - 10rpx);
+  padding: 28rpx 24rpx;
+  border-radius: 26rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(85, 55, 40, 0.07);
+}
+
+.quick-icon {
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 16rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background: #c83c32;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.quick-item .muted {
+  margin-top: 6rpx;
+}
+
+.record-row {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.record-row:last-child {
+  border-bottom: none;
+}
+
+.record-row .muted {
+  margin-top: 6rpx;
+}
+
+.record-row .red {
+  margin-top: 8rpx;
+}

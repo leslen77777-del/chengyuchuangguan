@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">我的成就</view>
+        <view class="hero-subtitle">已解锁 {{claimedCount}} / {{list.length}} 个成就</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view wx:for="{{list}}" wx:key="id" class="achievement-row {{item.claimed ? 'done' : ''}}">
+      <view class="achievement-icon">{{item.claimed ? '✓' : '奖'}}</view>
+      <view style="flex:1;margin-left:20rpx;">
+        <view class="bold" style="font-size:30rpx;">{{item.name}}</view>
+        <view class="muted">{{item.condition}}</view>
+      </view>
+      <view class="pill">+{{item.rewardCoins}}</view>
+    </view>
+  </view>
+
+  <button class="btn-ghost" style="margin-top:24rpx;" bindtap="goHome">返回首页</button>
+  <view class="page-bottom"></view>
+</view>

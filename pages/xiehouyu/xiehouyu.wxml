@@ -1,0 +1,69 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">歇后语猜答案</view>
+        <view class="hero-subtitle">看前半句，猜后半句</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'setup'}}">
+    <view class="card" style="margin-top:24rpx;">
+      <view class="section-title">选择难度</view>
+      <view class="row wrap gap-12">
+        <view class="chip {{difficulty === 1 ? 'chip-active' : ''}}" data-value="1" bindtap="chooseDifficulty">简单</view>
+        <view class="chip {{difficulty === 2 ? 'chip-active' : ''}}" data-value="2" bindtap="chooseDifficulty">普通</view>
+        <view class="chip {{difficulty === 3 ? 'chip-active' : ''}}" data-value="3" bindtap="chooseDifficulty">困难</view>
+      </view>
+      <view class="muted" style="margin-top:24rpx;line-height:1.7;">
+        每局 10 道题，四选一。答对立即显示绿色，答错显示红色并公布正确答案与解释。
+      </view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="startGame">开始答题</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view class="bold">第 {{questionIndex}} / {{total}} 题</view>
+        <view class="pill">答对 {{correctCount}} · {{score}} 分</view>
+      </view>
+      <view class="progress-track" style="margin-top:18rpx;">
+        <view class="progress-fill" style="width:{{progressPercent}}%;"></view>
+      </view>
+    </view>
+
+    <view wx:if="{{question}}" class="card" style="margin-top:24rpx;">
+      <view class="muted">{{question.origin || '民间俗语'}}</view>
+      <view class="question-front">{{question.front}}——？</view>
+
+      <view class="option-list">
+        <view
+          wx:for="{{question.optionViews}}"
+          wx:key="index"
+          class="option {{item.state}}"
+          data-index="{{item.index}}"
+          bindtap="chooseOption"
+        >
+          <view class="option-label">{{item.index === 0 ? 'A' : (item.index === 1 ? 'B' : (item.index === 2 ? 'C' : 'D'))}}</view>
+          <view class="option-text">{{item.state === 'eliminated' ? '已排除' : item.text}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{question.answered}}" class="answer-panel {{question.correct ? 'right' : 'wrong'}}">
+        <view class="bold">{{question.correct ? '回答正确！' : '回答错误'}}</view>
+        <view style="margin-top:8rpx;">正确答案：{{question.answer}}</view>
+        <view class="muted" style="margin-top:8rpx;line-height:1.7;">{{question.explanation}}</view>
+        <button class="btn-primary" style="margin-top:24rpx;" bindtap="nextQuestion">
+          {{questionIndex >= total ? '查看结果' : '下一题'}}
+        </button>
+      </view>
+      <view wx:else>
+        <button class="btn-ghost" style="margin-top:24rpx;" bindtap="useHint">排除一个错误选项（10金币）</button>
+      </view>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

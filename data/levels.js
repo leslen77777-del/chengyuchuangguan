@@ -1,0 +1,1 @@
+module.exports = [{"level":1,"name":"初出茅庐","minScore":0},{"level":2,"name":"文字新秀","minScore":100},{"level":3,"name":"成语达人","minScore":300},{"level":4,"name":"博学少年","minScore":600},{"level":5,"name":"文字高手","minScore":1000},{"level":6,"name":"文化达人","minScore":2000},{"level":7,"name":"文字大师","minScore":4000},{"level":8,"name":"国学宗师","minScore":8000}];

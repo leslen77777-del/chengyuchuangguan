@@ -1,0 +1,161 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">成语学习</view>
+        <view class="hero-subtitle">每天学一点 · 常用 100 条成语随你翻</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loadingMore}}" class="card" style="margin-top:24rpx;">
+    <view class="row between">
+      <view class="muted">词库已加载 {{loadedCount}} / 30895 条，正在后台继续加载</view>
+      <view wx:if="{{loadError}}" class="muted" style="color:#C83C32;" bindtap="retryLoad">部分加载失败 · 点此重试</view>
+    </view>
+    <view class="progress-track" style="margin-top:12rpx;">
+      <view class="progress-fill" style="width:{{loadedCount * 100 / 30895}}%;"></view>
+    </view>
+    <view class="muted" style="margin-top:10rpx;">数据总量约 3.5MB，首次加载需下载词库分包，请稍候</view>
+  </view>
+
+  <view>
+    <view class="card" style="margin-top:24rpx;">
+      <view class="row gap-12">
+        <view class="chip {{mode === 'daily' ? 'chip-active' : ''}}" data-mode="daily" bindtap="setMode">每日精讲</view>
+        <view class="chip {{mode === 'cards' ? 'chip-active' : ''}}" data-mode="cards" bindtap="setMode">成语卡片</view>
+        <view class="chip {{mode === 'fav' ? 'chip-active' : ''}}" data-mode="fav" bindtap="setMode">我的收藏</view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode != 'fav'}}" class="card" style="margin-top:24rpx;">
+      <input
+        class="learning-search-input"
+        type="text"
+        value="{{keyword}}"
+        placeholder="输入成语、拼音或释义，搜索全部 30895 条"
+        bindinput="onInput"
+        confirm-type="search"
+      />
+      <view class="row gap-12" style="margin-top:16rpx;">
+        <view class="chip {{scope === 'common' ? 'chip-active' : ''}}" data-scope="common" bindtap="setScope">常用100</view>
+        <view class="chip {{scope === 'full' ? 'chip-active' : ''}}" data-scope="full" bindtap="setScope">全量词库</view>
+        <view wx:if="{{keyword || initial !== 'ALL'}}" class="muted" bindtap="clearKeyword">清空筛选</view>
+      </view>
+      <view class="muted" style="margin-top:18rpx;">按拼音首字母查找（A-Z 全部字母）</view>
+      <view class="initial-grid" style="margin-top:12rpx;">
+        <view
+          wx:for="{{initials}}"
+          wx:key="letter"
+          class="initial-cell {{initial === item.letter ? 'initial-cell-active' : ''}} {{item.count === 0 ? 'initial-cell-disabled' : ''}}"
+          data-initial="{{item.letter}}"
+          bindtap="setInitial"
+        >
+          <view class="initial-letter">{{item.letter === 'ALL' ? '全部' : item.letter}}</view>
+          <view class="initial-count">{{item.count === 0 ? '—' : item.count}}</view>
+        </view>
+      </view>
+      <view wx:if="{{isFiltering}}" class="muted" style="margin-top:14rpx;">搜索范围为全部 30895 条成语，点结果看拼音 / 注释 / 例句</view>
+      <view wx:else class="muted" style="margin-top:14rpx;">常用精选 {{commonCount}} 条，输入关键词或点字母即可搜索全部成语</view>
+    </view>
+
+    <!-- 搜索/字母筛选结果列表 -->
+    <view wx:if="{{mode === 'cards' && isFiltering}}" class="card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view class="bold">找到 {{resultCount}} 条{{resultTruncated ? '（仅显示前 ' + resultCount + ' 条）' : ''}}</view>
+        <view class="muted">点击查看详情</view>
+      </view>
+      <view wx:if="{{resultList.length === 0}}" class="pool-empty">没有找到相关成语，换个关键词或字母试试。</view>
+      <view wx:for="{{resultList}}" wx:key="word" class="result-row" data-word="{{item.word}}" bindtap="openDetail">
+        <view class="row between">
+          <view class="result-word">{{item.word}}</view>
+          <view class="muted">{{item.pinyin}}</view>
+        </view>
+        <view class="muted" style="margin-top:8rpx;">{{item.shortExplanation}}</view>
+        <view wx:if="{{item.collected}}" class="result-fav">已收藏</view>
+      </view>
+    </view>
+
+    <!-- 无筛选：翻卡学习 -->
+    <view wx:if="{{mode === 'cards' && !isFiltering && cardList.length > 0}}" class="card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view class="muted">第 {{cardIndex + 1}} / {{poolCount}} 张 · 点卡片翻面</view>
+        <view class="muted" bindtap="shuffleCards">换一批 ↻</view>
+      </view>
+      <view class="flash-card" bindtap="flipCard">
+        <view wx:if="{{!flipped}}" class="flash-front">
+          <view class="flash-word">{{cardList[cardIndex].word}}</view>
+          <view class="flash-pinyin">{{cardList[cardIndex].pinyin}}</view>
+          <view class="flash-tip">点击查看注释</view>
+        </view>
+        <view wx:else class="flash-back">
+          <view class="flash-word-small">{{cardList[cardIndex].word}}</view>
+          <view class="flash-explain">{{cardList[cardIndex].explanation}}</view>
+          <view wx:if="{{cardList[cardIndex].example}}" class="flash-example">{{cardList[cardIndex].example}}</view>
+        </view>
+      </view>
+      <view class="row gap-12" style="margin-top:24rpx;">
+        <button class="btn-ghost" style="flex:1;" bindtap="prevCard">上一张</button>
+        <button class="btn-ghost" style="flex:1;" bindtap="collectCurrent">{{cardList[cardIndex].collected ? '已收藏' : '收藏'}}</button>
+        <button class="btn-primary" style="flex:1;" bindtap="nextCard">下一张</button>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'cards' && !isFiltering && cardList.length === 0}}" class="card" style="margin-top:24rpx;">
+      <view class="pool-empty">这个筛选下暂时没有成语，换个字母或关键词试试。</view>
+    </view>
+
+    <view wx:if="{{mode === 'daily' && dailyItem}}" class="card" style="margin-top:24rpx;">
+      <view class="daily-date">{{today}} · 今日成语（常用精选）</view>
+      <view class="daily-word">{{dailyItem.word}}</view>
+      <view class="daily-pinyin">{{dailyItem.pinyin}}</view>
+      <view class="divider"></view>
+      <view class="bold">注释</view>
+      <view class="detail-text">{{dailyItem.explanation}}</view>
+      <view wx:if="{{dailyItem.example}}" class="bold" style="margin-top:20rpx;">例句</view>
+      <view wx:if="{{dailyItem.example}}" class="detail-text">{{dailyItem.example}}</view>
+      <view class="row gap-12" style="margin-top:24rpx;">
+        <button class="btn-primary" style="flex:1;" bindtap="collectCurrent">{{dailyItem.collected ? '已收藏' : '收藏'}}</button>
+        <button class="btn-ghost" style="flex:1;" open-type="share">转发给好友</button>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'fav'}}" class="card" style="margin-top:24rpx;">
+      <view class="row between" style="margin-bottom:12rpx;">
+        <view class="bold">我收藏的成语（{{favList.length}}）</view>
+        <view class="muted" bindtap="goDictionary">去词典搜索 →</view>
+      </view>
+      <view wx:if="{{favList.length === 0}}" class="empty-tip">还没有收藏，去「每日精讲」或「成语卡片」收藏吧。</view>
+      <view wx:for="{{favList}}" wx:key="word" class="dict-row" data-word="{{item.word}}" bindtap="openFavDetail">
+        <view class="row between">
+          <view class="bold" style="font-size:30rpx;">{{item.word}}</view>
+          <view class="muted">{{item.pinyin}}</view>
+        </view>
+        <view class="muted" style="margin-top:8rpx;">{{item.explanation}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果详情弹窗 -->
+  <view wx:if="{{showDetail && detail}}" class="dialog-mask" bindtap="closeDetail">
+    <view class="dialog-card" catchtap="noop">
+      <view class="row between">
+        <view class="detail-word">{{detail.word}}</view>
+        <button class="share-mini share-mini-dark" open-type="share">转发</button>
+      </view>
+      <view class="muted">{{detail.pinyin}}</view>
+      <view class="divider"></view>
+      <view class="bold">注释</view>
+      <view class="detail-text">{{detail.explanation}}</view>
+      <view wx:if="{{detail.example}}" class="bold" style="margin-top:20rpx;">例句</view>
+      <view wx:if="{{detail.example}}" class="detail-text">{{detail.example}}</view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="toggleDetailCollect">
+        {{detail.collected ? '取消收藏' : '收藏这个成语'}}
+      </button>
+      <button class="btn-ghost" style="margin-top:16rpx;" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+
+  <view class="page-bottom"></view>
+</view>

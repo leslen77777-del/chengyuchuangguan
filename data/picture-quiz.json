@@ -1,0 +1,962 @@
+[
+  {
+    "id": "pic_0001",
+    "word": "守株待兔",
+    "pinyin": "shou zhu dai tu",
+    "emoji": "🐰🌳🪵",
+    "hint": "兔子撞上树桩，农夫天天守在那里等下一只。",
+    "options": [
+      "鹤立鸡群",
+      "一心一意",
+      "守株待兔",
+      "大海捞针"
+    ],
+    "explanation": "比喻不主动努力，心存侥幸，妄想不劳而获。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0002",
+    "word": "画蛇添足",
+    "pinyin": "hua she tian zu",
+    "emoji": "🐍✏️🦶",
+    "hint": "蛇已经画好了，又给它添上脚。",
+    "options": [
+      "画蛇添足",
+      "妙笔生花",
+      "龙飞凤舞",
+      "骄阳似火"
+    ],
+    "explanation": "比喻多此一举，反而把事情弄糟。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0003",
+    "word": "亡羊补牢",
+    "pinyin": "wang yang bu lao",
+    "emoji": "🐑🔧",
+    "hint": "羊丢了才赶紧修补羊圈。",
+    "options": [
+      "亡羊补牢",
+      "买椟还珠",
+      "鸟语花香",
+      "如虎添翼"
+    ],
+    "explanation": "比喻出了问题后及时补救，还不算晚。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0004",
+    "word": "井底之蛙",
+    "pinyin": "jing di zhi wa",
+    "emoji": "🐸🕳️",
+    "hint": "青蛙住在井底，只看见一小片天。",
+    "options": [
+      "万紫千红",
+      "井底之蛙",
+      "雪中送炭",
+      "刻舟求剑"
+    ],
+    "explanation": "比喻见识狭窄的人。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0005",
+    "word": "狐假虎威",
+    "pinyin": "hu jia hu wei",
+    "emoji": "🦊🐯",
+    "hint": "狐狸走在老虎前面，借老虎的威风吓人。",
+    "options": [
+      "鹏程万里",
+      "千山万水",
+      "笨鸟先飞",
+      "狐假虎威"
+    ],
+    "explanation": "比喻倚仗别人的势力来欺压人。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0006",
+    "word": "对牛弹琴",
+    "pinyin": "dui niu dan qin",
+    "emoji": "🐂🎵",
+    "hint": "对着牛弹琴，牛只顾吃草。",
+    "options": [
+      "一鸣惊人",
+      "对牛弹琴",
+      "鹤立鸡群",
+      "杯弓蛇影"
+    ],
+    "explanation": "比喻对不懂的人讲深奥道理，白费口舌。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0007",
+    "word": "一箭双雕",
+    "pinyin": "yi jian shuang diao",
+    "emoji": "🏹🎯🦅🦅",
+    "hint": "一支箭射中了两只雕。",
+    "options": [
+      "一箭双雕",
+      "力大如牛",
+      "春暖花开",
+      "滴水穿石"
+    ],
+    "explanation": "比喻做一件事同时达到两个目的。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0008",
+    "word": "一石二鸟",
+    "pinyin": "yi shi er niao",
+    "emoji": "🪨🐦🐦",
+    "hint": "一块石头打中了两只鸟。",
+    "options": [
+      "花好月圆",
+      "一石二鸟",
+      "调虎离山",
+      "锦上添花"
+    ],
+    "explanation": "比喻一举两得。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0009",
+    "word": "鹤立鸡群",
+    "pinyin": "he li ji qun",
+    "emoji": "🦢🐔🐔🐔",
+    "hint": "一只鹤站在鸡群里面，特别显眼。",
+    "options": [
+      "鹤立鸡群",
+      "雪中送炭",
+      "杯弓蛇影",
+      "万紫千红"
+    ],
+    "explanation": "比喻人的才能或仪表远远超过周围的人。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0010",
+    "word": "鸡飞狗跳",
+    "pinyin": "ji fei gou tiao",
+    "emoji": "🐔🐕💨",
+    "hint": "鸡飞起来，狗跳起来，场面乱成一团。",
+    "options": [
+      "鸡飞狗跳",
+      "画蛇添足",
+      "一石二鸟",
+      "打草惊蛇"
+    ],
+    "explanation": "形容惊慌混乱的场面。",
+    "difficulty": 1,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0011",
+    "word": "龙飞凤舞",
+    "pinyin": "long fei feng wu",
+    "emoji": "🐉🦅💃",
+    "hint": "龙在飞，凤在舞，气势奔放。",
+    "options": [
+      "四面八方",
+      "鹤立鸡群",
+      "龙飞凤舞",
+      "千军万马"
+    ],
+    "explanation": "形容书法笔势活泼有力，也形容场面热闹。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0012",
+    "word": "大海捞针",
+    "pinyin": "da hai lao zhen",
+    "emoji": "🌊🪡",
+    "hint": "在大海里找一根小小的针。",
+    "options": [
+      "水到渠成",
+      "一鸣惊人",
+      "打草惊蛇",
+      "大海捞针"
+    ],
+    "explanation": "比喻极难找到，几乎不可能。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0013",
+    "word": "火上浇油",
+    "pinyin": "huo shang jiao you",
+    "emoji": "🔥🛢️",
+    "hint": "火已经烧起来了，还往上倒油。",
+    "options": [
+      "鹏程万里",
+      "火上浇油",
+      "锦上添花",
+      "春暖花开"
+    ],
+    "explanation": "比喻使矛盾或怒气更加严重。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0014",
+    "word": "雪中送炭",
+    "pinyin": "xue zhong song tan",
+    "emoji": "❄️🔥",
+    "hint": "下雪天里送来取暖的炭火。",
+    "options": [
+      "笨鸟先飞",
+      "鹤立鸡群",
+      "雪中送炭",
+      "骑虎难下"
+    ],
+    "explanation": "比喻在别人急需时给予帮助。",
+    "difficulty": 1,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0015",
+    "word": "锦上添花",
+    "pinyin": "jin shang tian hua",
+    "emoji": "🧵🌸✨",
+    "hint": "漂亮的锦缎上再绣一朵花。",
+    "options": [
+      "五光十色",
+      "惊弓之鸟",
+      "锦上添花",
+      "刻舟求剑"
+    ],
+    "explanation": "比喻好上加好，美上添美。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0016",
+    "word": "如鱼得水",
+    "pinyin": "ru yu de shui",
+    "emoji": "🐟💧",
+    "hint": "鱼儿回到了水里，游得特别欢。",
+    "options": [
+      "盲人摸象",
+      "如鱼得水",
+      "花好月圆",
+      "万紫千红"
+    ],
+    "explanation": "比喻遇到合适的人或环境，非常自在。",
+    "difficulty": 1,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0017",
+    "word": "守口如瓶",
+    "pinyin": "shou kou ru ping",
+    "emoji": "🤐🍶",
+    "hint": "嘴巴像瓶子一样封得紧紧的。",
+    "options": [
+      "七上八下",
+      "水到渠成",
+      "守口如瓶",
+      "买椟还珠"
+    ],
+    "explanation": "形容说话非常谨慎，严守秘密。",
+    "difficulty": 2,
+    "category": "人物神态"
+  },
+  {
+    "id": "pic_0018",
+    "word": "胆小如鼠",
+    "pinyin": "dan xiao ru shu",
+    "emoji": "🐭😰",
+    "hint": "胆子小得像老鼠一样。",
+    "options": [
+      "胆小如鼠",
+      "龙飞凤舞",
+      "画蛇添足",
+      "盲人摸象"
+    ],
+    "explanation": "形容非常胆小怕事。",
+    "difficulty": 1,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0019",
+    "word": "力大如牛",
+    "pinyin": "li da ru niu",
+    "emoji": "🐂💪",
+    "hint": "力气大得像牛一样。",
+    "options": [
+      "一团漆黑",
+      "力大如牛",
+      "骄阳似火",
+      "守株待兔"
+    ],
+    "explanation": "形容人非常强壮有力。",
+    "difficulty": 1,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0020",
+    "word": "笨鸟先飞",
+    "pinyin": "ben niao xian fei",
+    "emoji": "🐦⬆️",
+    "hint": "飞得慢的鸟儿提前出发。",
+    "options": [
+      "万紫千红",
+      "狐假虎威",
+      "鸟语花香",
+      "笨鸟先飞"
+    ],
+    "explanation": "比喻能力差的人提前努力，赶上别人。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0021",
+    "word": "掩耳盗铃",
+    "pinyin": "yan er dao ling",
+    "emoji": "🙉🔔",
+    "hint": "捂住自己的耳朵去偷铃铛。",
+    "options": [
+      "亡羊补牢",
+      "掩耳盗铃",
+      "望梅止渴",
+      "骑虎难下"
+    ],
+    "explanation": "比喻自己欺骗自己，掩盖不了事实。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0022",
+    "word": "刻舟求剑",
+    "pinyin": "ke zhou qiu jian",
+    "emoji": "🚣⚔️🌊",
+    "hint": "船在动，剑掉水里，却在船上刻记号。",
+    "options": [
+      "五光十色",
+      "锦上添花",
+      "掩耳盗铃",
+      "刻舟求剑"
+    ],
+    "explanation": "比喻拘泥不变通，不懂得看情况办事。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0023",
+    "word": "买椟还珠",
+    "pinyin": "mai du huan zhu",
+    "emoji": "📦💎🔙",
+    "hint": "买下漂亮盒子，把里面的珍珠还回去。",
+    "options": [
+      "买椟还珠",
+      "打草惊蛇",
+      "坐井观天",
+      "盲人摸象"
+    ],
+    "explanation": "比喻只看重外表，舍弃真正有价值的东西。",
+    "difficulty": 3,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0024",
+    "word": "叶公好龙",
+    "pinyin": "ye gong hao long",
+    "emoji": "🐉😱",
+    "hint": "天天说喜欢龙，真龙来了却吓坏了。",
+    "options": [
+      "妙笔生花",
+      "买椟还珠",
+      "叶公好龙",
+      "火上浇油"
+    ],
+    "explanation": "比喻表面上喜欢，实际上并不真正喜欢。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0025",
+    "word": "胸有成竹",
+    "pinyin": "xiong you cheng zhu",
+    "emoji": "🎋❤️",
+    "hint": "画竹子之前，心里已经有了竹子的样子。",
+    "options": [
+      "胸有成竹",
+      "画龙点睛",
+      "雪中送炭",
+      "刻舟求剑"
+    ],
+    "explanation": "比喻做事之前已有周密的打算。",
+    "difficulty": 2,
+    "category": "人物神态"
+  },
+  {
+    "id": "pic_0026",
+    "word": "望梅止渴",
+    "pinyin": "wang mei zhi ke",
+    "emoji": "🍋🤤",
+    "hint": "想到酸梅子，嘴里就流口水，不渴了。",
+    "options": [
+      "七上八下",
+      "坐井观天",
+      "如虎添翼",
+      "望梅止渴"
+    ],
+    "explanation": "比喻用想象来安慰自己。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0027",
+    "word": "画饼充饥",
+    "pinyin": "hua bing chong ji",
+    "emoji": "🥮🍽️",
+    "hint": "画一个饼来填饱肚子。",
+    "options": [
+      "雪中送炭",
+      "秋高气爽",
+      "画饼充饥",
+      "一箭双雕"
+    ],
+    "explanation": "比喻用空想来安慰自己。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0028",
+    "word": "坐井观天",
+    "pinyin": "zuo jing guan tian",
+    "emoji": "🕳️☁️",
+    "hint": "坐在井里抬头看天，只看到一小块。",
+    "options": [
+      "坐井观天",
+      "滴水穿石",
+      "千山万水",
+      "望梅止渴"
+    ],
+    "explanation": "比喻眼界狭小，见识有限。",
+    "difficulty": 1,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0029",
+    "word": "杯弓蛇影",
+    "pinyin": "bei gong she ying",
+    "emoji": "🥛🏹🐍",
+    "hint": "杯子里的弓影看成了一条蛇。",
+    "options": [
+      "骄阳似火",
+      "守株待兔",
+      "画龙点睛",
+      "杯弓蛇影"
+    ],
+    "explanation": "比喻疑神疑鬼，自己吓自己。",
+    "difficulty": 3,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0030",
+    "word": "惊弓之鸟",
+    "pinyin": "jing gong zhi niao",
+    "emoji": "🐦🏹😨",
+    "hint": "被弓弦声吓怕的鸟，听到响声就慌。",
+    "options": [
+      "惊弓之鸟",
+      "画蛇添足",
+      "妙笔生花",
+      "水到渠成"
+    ],
+    "explanation": "比喻受过惊吓的人遇到一点动静就害怕。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0031",
+    "word": "鸟语花香",
+    "pinyin": "niao yu hua xiang",
+    "emoji": "🐦🌸👃",
+    "hint": "鸟儿在唱歌，花儿散发香味。",
+    "options": [
+      "一团漆黑",
+      "冰天雪地",
+      "鸟语花香",
+      "龙飞凤舞"
+    ],
+    "explanation": "形容春天美好的景色。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0032",
+    "word": "春暖花开",
+    "pinyin": "chun nuan hua kai",
+    "emoji": "🌸☀️🌱",
+    "hint": "天气暖和了，花儿都开了。",
+    "options": [
+      "一鸣惊人",
+      "骑虎难下",
+      "鸡飞狗跳",
+      "春暖花开"
+    ],
+    "explanation": "形容春天气候温暖、景物美好。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0033",
+    "word": "秋高气爽",
+    "pinyin": "qiu gao qi shuang",
+    "emoji": "🍂☁️😌",
+    "hint": "秋天天空高远，空气清爽。",
+    "options": [
+      "锦上添花",
+      "秋高气爽",
+      "一团漆黑",
+      "望梅止渴"
+    ],
+    "explanation": "形容秋天晴朗舒适的天气。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0034",
+    "word": "冰天雪地",
+    "pinyin": "bing tian xue di",
+    "emoji": "🧊❄️🌨️",
+    "hint": "到处是冰和雪，非常寒冷。",
+    "options": [
+      "如鱼得水",
+      "掩耳盗铃",
+      "守口如瓶",
+      "冰天雪地"
+    ],
+    "explanation": "形容非常寒冷的景象。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0035",
+    "word": "骄阳似火",
+    "pinyin": "jiao yang si huo",
+    "emoji": "☀️🔥",
+    "hint": "太阳火辣辣地照着大地。",
+    "options": [
+      "骄阳似火",
+      "骑虎难下",
+      "望梅止渴",
+      "三心二意"
+    ],
+    "explanation": "形容夏天的太阳非常炽热。",
+    "difficulty": 2,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0036",
+    "word": "雨过天晴",
+    "pinyin": "yu guo tian qing",
+    "emoji": "🌧️🌈☀️",
+    "hint": "雨停了，天边出现彩虹和太阳。",
+    "options": [
+      "雨过天晴",
+      "鸟语花香",
+      "滴水穿石",
+      "亡羊补牢"
+    ],
+    "explanation": "比喻坏情况过去后出现好局面。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0037",
+    "word": "五光十色",
+    "pinyin": "wu guang shi se",
+    "emoji": "🌈✨🎨",
+    "hint": "颜色又多又亮，非常好看。",
+    "options": [
+      "守株待兔",
+      "鹏程万里",
+      "五光十色",
+      "狐假虎威"
+    ],
+    "explanation": "形容色彩鲜艳、花样繁多。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0038",
+    "word": "一团漆黑",
+    "pinyin": "yi tuan qi hei",
+    "emoji": "🌑🖤",
+    "hint": "黑得像黑夜一样，什么都看不见。",
+    "options": [
+      "一团漆黑",
+      "亡羊补牢",
+      "大海捞针",
+      "三心二意"
+    ],
+    "explanation": "形容非常黑暗，也比喻情况不明。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0039",
+    "word": "七上八下",
+    "pinyin": "qi shang ba xia",
+    "emoji": "7️⃣⬆️8️⃣⬇️",
+    "hint": "七在上面，八在下面，心里乱糟糟。",
+    "options": [
+      "对牛弹琴",
+      "调虎离山",
+      "七上八下",
+      "雪中送炭"
+    ],
+    "explanation": "形容心里慌乱不安。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0040",
+    "word": "三心二意",
+    "pinyin": "san xin er yi",
+    "emoji": "3️⃣❤️2️⃣💭",
+    "hint": "三个心思，两个主意，拿不定。",
+    "options": [
+      "七上八下",
+      "鹤立鸡群",
+      "一石二鸟",
+      "三心二意"
+    ],
+    "explanation": "形容犹豫不决或不专心。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0041",
+    "word": "一心一意",
+    "pinyin": "yi xin yi yi",
+    "emoji": "1️⃣❤️1️⃣💭",
+    "hint": "只有一个心思，专心做一件事。",
+    "options": [
+      "画饼充饥",
+      "雪中送炭",
+      "如鱼得水",
+      "一心一意"
+    ],
+    "explanation": "形容心思专一，毫不分心。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0042",
+    "word": "四面八方",
+    "pinyin": "si mian ba fang",
+    "emoji": "4️⃣↔️8️⃣",
+    "hint": "四面加上八个方向，到处都是。",
+    "options": [
+      "买椟还珠",
+      "四面八方",
+      "花好月圆",
+      "九牛一毛"
+    ],
+    "explanation": "指各个方向、各个地方。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0043",
+    "word": "九牛一毛",
+    "pinyin": "jiu niu yi mao",
+    "emoji": "9️⃣🐂1️⃣🪶",
+    "hint": "九头牛身上的一根毛。",
+    "options": [
+      "九牛一毛",
+      "锦上添花",
+      "妙笔生花",
+      "七上八下"
+    ],
+    "explanation": "比喻极大数量中微不足道的一部分。",
+    "difficulty": 2,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0044",
+    "word": "千山万水",
+    "pinyin": "qian shan wan shui",
+    "emoji": "⛰️💧💧",
+    "hint": "无数的山和无数的水。",
+    "options": [
+      "一鸣惊人",
+      "冰天雪地",
+      "惊弓之鸟",
+      "千山万水"
+    ],
+    "explanation": "形容路途遥远险阻。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0045",
+    "word": "千军万马",
+    "pinyin": "qian jun wan ma",
+    "emoji": "👥🐎🐎🐎",
+    "hint": "成千的军队，上万的战马。",
+    "options": [
+      "春暖花开",
+      "千军万马",
+      "杯弓蛇影",
+      "画饼充饥"
+    ],
+    "explanation": "形容兵马众多、声势浩大。",
+    "difficulty": 2,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0046",
+    "word": "万紫千红",
+    "pinyin": "wan zi qian hong",
+    "emoji": "🌺🌷🌹",
+    "hint": "各种颜色的花儿一齐开放。",
+    "options": [
+      "骄阳似火",
+      "万紫千红",
+      "一心一意",
+      "坐井观天"
+    ],
+    "explanation": "形容百花齐放、色彩艳丽。",
+    "difficulty": 1,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0047",
+    "word": "花好月圆",
+    "pinyin": "hua hao yue yuan",
+    "emoji": "🌸🌕",
+    "hint": "花儿盛开，月亮圆满。",
+    "options": [
+      "九牛一毛",
+      "春暖花开",
+      "水到渠成",
+      "花好月圆"
+    ],
+    "explanation": "比喻美好圆满的生活，常用于祝福。",
+    "difficulty": 1,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0048",
+    "word": "水到渠成",
+    "pinyin": "shui dao qu cheng",
+    "emoji": "💧➡️🛟",
+    "hint": "水流到了，水渠自然就通了。",
+    "options": [
+      "锦上添花",
+      "井底之蛙",
+      "七上八下",
+      "水到渠成"
+    ],
+    "explanation": "比喻条件成熟，事情自然成功。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0049",
+    "word": "滴水穿石",
+    "pinyin": "di shui chuan shi",
+    "emoji": "💧🪨🕳️",
+    "hint": "小小的水滴长期滴落，把石头滴出洞。",
+    "options": [
+      "万紫千红",
+      "一团漆黑",
+      "骄阳似火",
+      "滴水穿石"
+    ],
+    "explanation": "比喻坚持不懈就能成功。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0050",
+    "word": "众星拱月",
+    "pinyin": "zhong xing gong yue",
+    "emoji": "⭐⭐🌕",
+    "hint": "许多星星围绕着的月亮。",
+    "options": [
+      "掩耳盗铃",
+      "众星拱月",
+      "雪中送炭",
+      "千山万水"
+    ],
+    "explanation": "比喻众人拥戴一个人或事物。",
+    "difficulty": 2,
+    "category": "自然风光"
+  },
+  {
+    "id": "pic_0051",
+    "word": "光阴似箭",
+    "pinyin": "guang yin si jian",
+    "emoji": "⏳🏹",
+    "hint": "时间像射出去的箭一样飞快。",
+    "options": [
+      "光阴似箭",
+      "九牛一毛",
+      "买椟还珠",
+      "对牛弹琴"
+    ],
+    "explanation": "形容时间过得非常快。",
+    "difficulty": 2,
+    "category": "生活百态"
+  },
+  {
+    "id": "pic_0052",
+    "word": "一鸣惊人",
+    "pinyin": "yi ming jing ren",
+    "emoji": "🐔📢😲",
+    "hint": "平时不叫的鸟一叫就让人吃惊。",
+    "options": [
+      "如虎添翼",
+      "一鸣惊人",
+      "七上八下",
+      "杯弓蛇影"
+    ],
+    "explanation": "比喻平时默默无闻，一下子做出惊人成绩。",
+    "difficulty": 2,
+    "category": "数字游戏"
+  },
+  {
+    "id": "pic_0053",
+    "word": "画龙点睛",
+    "pinyin": "hua long dian jing",
+    "emoji": "🐉👁️🖌️",
+    "hint": "画好龙以后，给龙点上眼睛。",
+    "options": [
+      "望梅止渴",
+      "画龙点睛",
+      "掩耳盗铃",
+      "守株待兔"
+    ],
+    "explanation": "比喻在关键处加上一笔，使整体更精彩。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0054",
+    "word": "盲人摸象",
+    "pinyin": "mang ren mo xiang",
+    "emoji": "🚫👁️🐘🖐️",
+    "hint": "几位盲人摸大象的不同部位。",
+    "options": [
+      "盲人摸象",
+      "雨过天晴",
+      "惊弓之鸟",
+      "千山万水"
+    ],
+    "explanation": "比喻只了解局部就下结论。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0055",
+    "word": "打草惊蛇",
+    "pinyin": "da cao jing she",
+    "emoji": "🌿🐍😱",
+    "hint": "打草的时候惊动了草里的蛇。",
+    "options": [
+      "三心二意",
+      "打草惊蛇",
+      "胆小如鼠",
+      "画饼充饥"
+    ],
+    "explanation": "比喻行动不慎，使对方察觉而有防备。",
+    "difficulty": 2,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0056",
+    "word": "调虎离山",
+    "pinyin": "diao hu li shan",
+    "emoji": "🐯⛰️🔀",
+    "hint": "想办法把老虎从山上引开。",
+    "options": [
+      "望梅止渴",
+      "调虎离山",
+      "胸有成竹",
+      "锦上添花"
+    ],
+    "explanation": "比喻用计使对方离开原来的地方。",
+    "difficulty": 3,
+    "category": "寓言故事"
+  },
+  {
+    "id": "pic_0057",
+    "word": "如虎添翼",
+    "pinyin": "ru hu tian yi",
+    "emoji": "🐯🪽",
+    "hint": "老虎长出了翅膀，更加厉害。",
+    "options": [
+      "打草惊蛇",
+      "如虎添翼",
+      "骑虎难下",
+      "骄阳似火"
+    ],
+    "explanation": "比喻强者得到帮助后变得更强。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0058",
+    "word": "骑虎难下",
+    "pinyin": "qi hu nan xia",
+    "emoji": "🐯🦵",
+    "hint": "骑在老虎背上，想下来也下不来。",
+    "options": [
+      "一石二鸟",
+      "如虎添翼",
+      "鸟语花香",
+      "骑虎难下"
+    ],
+    "explanation": "比喻事情进行到一半，进退两难。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0059",
+    "word": "鹏程万里",
+    "pinyin": "peng cheng wan li",
+    "emoji": "🦅🌌",
+    "hint": "大鹏鸟一飞就是万里远。",
+    "options": [
+      "对牛弹琴",
+      "一石二鸟",
+      "画饼充饥",
+      "鹏程万里"
+    ],
+    "explanation": "比喻前程非常远大。",
+    "difficulty": 2,
+    "category": "动物天地"
+  },
+  {
+    "id": "pic_0060",
+    "word": "妙笔生花",
+    "pinyin": "miao bi sheng hua",
+    "emoji": "🖌️🌸",
+    "hint": "笔下生出了美丽的花朵。",
+    "options": [
+      "妙笔生花",
+      "花好月圆",
+      "锦上添花",
+      "调虎离山"
+    ],
+    "explanation": "形容文笔出众，写出的文章很精彩。",
+    "difficulty": 2,
+    "category": "人物神态"
+  }
+]

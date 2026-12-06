@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">{{result ? (result.win ? '闯关成功！' : '本局结束') : '游戏结果'}}</view>
+        <view class="hero-subtitle">{{result ? result.title + ' · ' + result.endReason : '暂无最近战绩'}}</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!result}}">
+    <view class="card empty-tip" style="margin-top:24rpx;">还没有游戏结果，先去玩一局吧。</view>
+    <button class="btn-primary" style="margin-top:24rpx;" bindtap="replay">开始游戏</button>
+  </view>
+
+  <view wx:else>
+    <view class="card" style="margin-top:24rpx;">
+      <view class="score-big">{{result.score}}</view>
+      <view class="muted" style="text-align:center;">本局得分</view>
+      <view class="stats-row">
+        <view class="stat-box">
+          <view class="stat-number">{{result.correct}}</view>
+          <view class="stat-label">{{result.mode === 'idiom-chain' ? '接龙成功' : (result.mode === 'match-game' ? '消除成语' : '答对题数')}}</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-number">{{result.wrong}}</view>
+          <view class="stat-label">{{result.mode === 'idiom-chain' ? '失误次数' : '答错题数'}}</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-number">{{result.accuracy}}%</view>
+          <view class="stat-label">正确率</view>
+        </view>
+      </view>
+      <view class="reward-row">
+        <view class="pill">+{{result.score}} 积分</view>
+        <view class="pill">+{{result.coins}} 金币</view>
+        <view wx:if="{{result.maxStreak}}" class="pill">最长连胜 {{result.maxStreak}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{result.achievements.length > 0}}" class="card">
+      <view class="section-title">新解锁成就</view>
+      <view wx:for="{{result.achievements}}" wx:key="id" class="row between achievement-row">
+        <view class="bold">🏆 {{item.name}}</view>
+        <view class="red">+{{item.rewardCoins}} 金币</view>
+      </view>
+    </view>
+
+    <view wx:if="{{result.wrongList && result.wrongList.length > 0}}" class="card">
+      <view class="section-title">错题回顾</view>
+      <view wx:for="{{result.wrongList}}" wx:key="front" class="wrong-row">
+        <view class="bold">{{item.front}}——{{item.answer}}</view>
+        <view class="muted">{{item.explanation}}</view>
+        <view class="muted">你的答案：{{item.selected}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{result.mode === 'idiom-chain' && result.history.length > 0}}" class="card">
+      <view class="section-title">本局接龙回顾</view>
+      <view class="row wrap gap-12">
+        <view wx:for="{{result.history}}" wx:key="word" class="chip">{{item.word}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row between">
+        <view>
+          <view class="bold">当前金币 {{coins}}</view>
+          <view class="muted">看完整激励视频可得 20 金币</view>
+        </view>
+        <button wx:if="{{adEnabled}}" class="btn-ghost" bindtap="watchAd">看广告领金币</button>
+      </view>
+      <view class="muted" style="margin-top:16rpx;" bindtap="goCoin">金币说明 →</view>
+    </view>
+
+    <view class="row gap-12" style="margin-top:24rpx;">
+      <button class="btn-primary" style="flex:1;" bindtap="replay">再玩一次</button>
+      <button class="btn-ghost" style="flex:1;" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

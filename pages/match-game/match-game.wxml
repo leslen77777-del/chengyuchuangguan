@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">成语消消乐</view>
+        <view class="hero-subtitle">点字块组成语 · 消除全部通关</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'setup'}}">
+    <view class="card" style="margin-top:24rpx;">
+      <view class="section-title">选择难度</view>
+      <view class="row wrap gap-12">
+        <view class="chip {{difficulty === 1 ? 'chip-active' : ''}}" data-value="1" bindtap="chooseDifficulty">简单 · 2关</view>
+        <view class="chip {{difficulty === 2 ? 'chip-active' : ''}}" data-value="2" bindtap="chooseDifficulty">普通 · 3关</view>
+        <view class="chip {{difficulty === 3 ? 'chip-active' : ''}}" data-value="3" bindtap="chooseDifficulty">困难 · 4关</view>
+      </view>
+      <view class="muted" style="margin-top:24rpx;line-height:1.8;">
+        玩法：每关有一堆打乱的汉字，按照成语的顺序依次点击四个字，就能把它们消除。消完所有成语即通关。不用打字，点一点就行！
+      </view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="startGame">开始消除</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card status-card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view class="bold">第 {{level}} / {{totalLevels}} 关</view>
+        <view class="pill">消除 {{correctCount}} · 积分 {{score}}</view>
+      </view>
+      <view class="muted" style="margin-top:12rpx;">失误 {{wrongCount}} 次 · 连击 {{combo}}</view>
+    </view>
+
+    <view class="card" style="margin-top:24rpx;">
+      <view class="muted">正在找本关第 {{targetIndex}} / {{totalWords}} 个成语</view>
+      <view class="target-line">
+        <view class="target-label">首字提示</view>
+        <view class="target-char">{{targetChar}}</view>
+        <view class="muted">按顺序点出四个字</view>
+      </view>
+
+      <view class="tile-grid">
+        <view
+          wx:for="{{tiles}}"
+          wx:key="id"
+          class="tile {{item.removed ? 'removed' : ''}} {{item.picked ? 'picked' : ''}} {{hintTileId === item.id ? 'hinted' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="tapTile"
+        >{{item.removed ? '' : item.char}}</view>
+      </view>
+
+      <view wx:if="{{feedback}}" class="eliminated-tip">
+        🎉 消除成语「{{feedback.word}}」
+        <view wx:if="{{feedback.levelComplete}}" class="red bold">本关完成！</view>
+      </view>
+
+      <view wx:if="{{cleared.length > 0}}" class="row wrap gap-12" style="margin-top:20rpx;">
+        <view wx:for="{{cleared}}" wx:key="*this" class="chip chip-done">{{item}}</view>
+      </view>
+
+      <button class="btn-ghost" style="margin-top:28rpx;" bindtap="useHint">提示（10金币）· 点亮下一个字</button>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

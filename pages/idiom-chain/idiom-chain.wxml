@@ -1,0 +1,92 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">成语接龙</view>
+        <view class="hero-subtitle">点选接龙 · 不用打字也能玩</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'setup'}}">
+    <view class="card" style="margin-top:24rpx;">
+      <view class="section-title">选择难度</view>
+      <view class="row wrap gap-12">
+        <view class="chip {{difficulty === 1 ? 'chip-active' : ''}}" data-value="1" bindtap="chooseDifficulty">简单 · 45秒</view>
+        <view class="chip {{difficulty === 2 ? 'chip-active' : ''}}" data-value="2" bindtap="chooseDifficulty">普通 · 30秒</view>
+        <view class="chip {{difficulty === 3 ? 'chip-active' : ''}}" data-value="3" bindtap="chooseDifficulty">困难 · 20秒</view>
+      </view>
+      <view class="muted" style="margin-top:24rpx;line-height:1.7;">
+        规则：下一个成语的首字必须与上一个成语的尾字完全相同，不能重复。不用打字，从四个成语里点选正确答案即可。
+      </view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="startGame">开始接龙</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card status-card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view>
+          <view class="muted">当前接龙字</view>
+          <view class="current-char">{{currentChar}}</view>
+        </view>
+        <view style="text-align:right;">
+          <view class="muted">回合剩余</view>
+          <view class="timer {{remaining <= 10 ? 'danger' : ''}}">{{remaining}}s</view>
+        </view>
+      </view>
+      <view class="progress-track" style="margin-top:16rpx;">
+        <view class="progress-fill" style="width:{{remaining * 100 / timeLimit}}%;"></view>
+      </view>
+      <view class="row between" style="margin-top:20rpx;">
+        <view class="pill">积分 {{score}}</view>
+        <view class="pill">你 {{correctCount}} : {{computerCount}} 电脑</view>
+        <view class="pill">连胜 {{streak}}</view>
+      </view>
+      <view class="muted" style="margin-top:16rpx;">{{statusText}}</view>
+    </view>
+
+    <view class="card" style="margin-top:24rpx;">
+      <view class="section-title">接龙记录</view>
+      <view wx:if="{{historyViews.length === 0}}" class="empty-tip">暂无记录</view>
+      <view wx:for="{{historyViews}}" wx:key="word" class="history-row {{item.type}}">
+        <view class="history-role">{{item.type === 'player' ? '你' : (item.type === 'computer' ? '电脑' : '起始')}}</view>
+        <view style="flex:1;margin-left:16rpx;">
+          <view class="bold" style="font-size:32rpx;">{{item.word}}</view>
+          <view class="muted">{{item.pinyin}} · {{item.explanation}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" style="margin-top:24rpx;">
+      <view class="muted">从下面选出以「{{currentChar}}」开头的成语，点一下就能接龙</view>
+      <view class="choice-grid">
+        <view
+          wx:for="{{options}}"
+          wx:key="*this"
+          class="chain-choice {{thinking ? 'disabled' : ''}}"
+          data-word="{{item}}"
+          bindtap="chooseOption"
+        >{{item}}</view>
+      </view>
+      <view wx:if="{{feedback}}" class="chain-feedback">✅ 接上了「{{feedback.word}}」</view>
+      <view class="row gap-12" style="margin-top:20rpx;">
+        <button class="btn-ghost" style="flex:1;" bindtap="showHint">提示（10金币）</button>
+        <button class="btn-danger" style="flex:1;" bindtap="giveUp">认输</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showHint}}" class="dialog-mask" bindtap="hideHint">
+    <view class="dialog-card" catchtap="hideHint">
+      <view class="section-title">接龙提示</view>
+      <view class="muted">当前可接成语 {{hintInfo.count}} 个，为你推荐：</view>
+      <view class="hint-word">{{hintInfo.word}}</view>
+      <view class="muted">{{hintInfo.pinyin}}</view>
+      <view style="margin-top:16rpx;line-height:1.7;">{{hintInfo.explanation}}</view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="hideHint">知道了</button>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

@@ -1,0 +1,35 @@
+.score-big {
+  color: #c83c32;
+  font-size: 104rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.stats-row {
+  display: flex;
+  margin-top: 28rpx;
+  gap: 12rpx;
+}
+
+.reward-row {
+  display: flex;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.achievement-row {
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.wrong-row {
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+  line-height: 1.6;
+}
+
+.wrong-row .muted {
+  margin-top: 6rpx;
+}

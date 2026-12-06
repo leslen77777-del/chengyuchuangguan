@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">每日挑战</view>
+        <view class="hero-subtitle">{{progress ? progress.dateText : ''}} · 每天 10 题固定不变</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{progress}}" class="card" style="margin-top:24rpx;">
+    <view class="row between">
+      <view class="bold">今日进度 {{progress.completedCount}}/{{progress.total}}</view>
+      <view class="pill">答对 {{progress.correct}} 题</view>
+    </view>
+    <view class="progress-track" style="margin-top:18rpx;">
+      <view class="progress-fill" style="width:{{progress.percent}}%;"></view>
+    </view>
+    <view class="row between" style="margin-top:18rpx;">
+      <view class="muted">成语 {{progress.idiomDone}}/{{progress.idiomTotal}} · 歇后语 {{progress.xhyDone}}/{{progress.xhyTotal}}</view>
+      <view class="red bold">🪙 {{coins}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">今日奖励</view>
+    <view wx:for="{{tasks}}" wx:key="key" class="row between task-row">
+      <view>
+        <view class="bold">{{item.name}}</view>
+        <view class="muted">+{{item.coins}} 金币</view>
+      </view>
+      <view class="pill {{item.claimed ? 'claimed' : ''}}">{{item.claimed ? '已领取' : (item.ready ? '可领取' : '未完成')}}</view>
+    </view>
+    <button class="btn-ghost" style="margin-top:20rpx;" bindtap="claim">领取奖励</button>
+  </view>
+
+  <view wx:if="{{current}}" class="card">
+    <view class="row between">
+      <view class="pill">{{current.type === 'idiom' ? '成语题' : '歇后语'}}</view>
+      <view class="muted">第 {{currentIndex + 1}} / {{progress.total}} 题</view>
+    </view>
+    <view class="muted" style="margin-top:20rpx;">{{current.prompt}}</view>
+    <view class="question-front">{{current.front}}</view>
+
+    <view class="option-list">
+      <view
+        wx:for="{{current.optionViews}}"
+        wx:key="index"
+        class="option {{item.state}}"
+        data-text="{{item.text}}"
+        bindtap="chooseOption"
+      >
+        <view class="option-label">{{item.index === 0 ? 'A' : (item.index === 1 ? 'B' : (item.index === 2 ? 'C' : 'D'))}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{current.answered}}" class="answer-panel {{current.correct ? 'right' : 'wrong'}}">
+      <view class="bold">{{current.correct ? '回答正确！' : '回答错误'}}</view>
+      <view style="margin-top:8rpx;">正确答案：{{current.answer}}</view>
+      <view class="muted" style="margin-top:8rpx;line-height:1.7;">{{current.explanation}}</view>
+      <button class="btn-primary" style="margin-top:24rpx;" bindtap="next">
+        {{currentIndex >= progress.total - 1 ? '领取全部奖励' : '下一题'}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="card empty-tip">今日题目暂不可用，请稍后再试。</view>
+
+  <button class="btn-ghost" style="margin-top:24rpx;" bindtap="goHome">返回首页</button>
+  <view class="page-bottom"></view>
+</view>

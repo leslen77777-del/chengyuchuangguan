@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">我的</view>
+        <view class="hero-subtitle">每一次闯关，都是成长</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card profile-card" style="margin-top:24rpx;">
+    <view class="row">
+      <view class="avatar">{{nickname.charAt(0)}}</view>
+      <view style="flex:1;margin-left:24rpx;">
+        <view class="bold" style="font-size:36rpx;">{{nickname}}</view>
+        <view class="muted">Lv.{{level}} {{levelName}} · 累计 {{score}} 积分</view>
+      </view>
+      <view class="pill">🪙 {{coins}}</view>
+    </view>
+    <view class="progress-track" style="margin-top:24rpx;">
+      <view class="progress-fill" style="width:{{levelProgress}}%;"></view>
+    </view>
+    <view class="muted" style="margin-top:10rpx;">距下一等级还需 {{nextScore - score > 0 ? nextScore - score : 0}} 积分</view>
+    <button wx:if="{{adEnabled}}" class="btn-ghost" style="margin-top:20rpx;" bindtap="watchAd">看广告领 20 金币</button>
+  </view>
+
+  <view class="card stats-card">
+    <view class="section-title">游戏数据</view>
+    <view class="row gap-12">
+      <view class="stat-box">
+        <view class="stat-number">{{stats.chainGames || 0}}</view>
+        <view class="stat-label">接龙局数</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-number">{{stats.chainWins || 0}}</view>
+        <view class="stat-label">接龙胜场</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-number">{{stats.maxChainCount || 0}}</view>
+        <view class="stat-label">最高连击</view>
+      </view>
+    </view>
+    <view class="row gap-12" style="margin-top:12rpx;">
+      <view class="stat-box">
+        <view class="stat-number">{{stats.xhQuestions || 0}}</view>
+        <view class="stat-label">歇后语答题</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-number">{{stats.xhAccuracy || 0}}%</view>
+        <view class="stat-label">答题正确率</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-number">{{stats.dailyCompleted || 0}}</view>
+        <view class="stat-label">每日完成</view>
+      </view>
+    </view>
+    <view class="muted" style="margin-top:16rpx;">累计签到 {{stats.checkInDays || 0}} 天</view>
+  </view>
+
+  <view wx:for="{{menuGroups}}" wx:for-item="group" wx:key="key" class="card">
+    <view class="section-title">{{group.title}}</view>
+    <view
+      wx:for="{{group.items}}"
+      wx:key="key"
+      class="menu-item"
+      data-path="{{item.path}}"
+      bindtap="handleMenuTap"
+    >
+      <view class="row">
+        <view class="menu-icon">{{item.icon}}</view>
+        <view class="bold" style="margin-left:20rpx;">{{item.text}}</view>
+      </view>
+      <view class="muted">→</view>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

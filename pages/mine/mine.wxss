@@ -1,0 +1,17 @@
+.avatar {
+  display: flex;
+  width: 108rpx;
+  height: 108rpx;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid #e6b85c;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c83c32, #e6b85c);
+  color: #ffffff;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+.stats-card {
+  margin-top: 24rpx;
+}

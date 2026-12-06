@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">看图猜成语</view>
+        <view class="hero-subtitle">看表情猜成语 · 四选一点选作答</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'setup'}}">
+    <view class="card" style="margin-top:24rpx;">
+      <view class="section-title">选择难度</view>
+      <view class="row wrap gap-12">
+        <view class="chip {{difficulty === 1 ? 'chip-active' : ''}}" data-value="1" bindtap="chooseDifficulty">简单 · 8题</view>
+        <view class="chip {{difficulty === 2 ? 'chip-active' : ''}}" data-value="2" bindtap="chooseDifficulty">普通 · 10题</view>
+        <view class="chip {{difficulty === 3 ? 'chip-active' : ''}}" data-value="3" bindtap="chooseDifficulty">困难 · 12题</view>
+      </view>
+      <view class="muted" style="margin-top:24rpx;line-height:1.8;">
+        玩法：根据图片和小提示，从四个成语里选出正确答案。图片会给你线索，答对还有积分和金币。
+      </view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="startGame">开始猜图</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="card status-card" style="margin-top:24rpx;">
+      <view class="row between">
+        <view class="bold">第 {{questionIndex}} / {{total}} 题</view>
+        <view class="pill">答对 {{correctCount}} · 积分 {{score}}</view>
+      </view>
+      <view class="progress-track" style="margin-top:16rpx;">
+        <view class="progress-fill" style="width:{{progressPercent}}%;"></view>
+      </view>
+    </view>
+
+    <view class="card picture-card" style="margin-top:24rpx;">
+      <view class="muted">看看这幅图，猜猜是哪个成语？</view>
+      <view class="picture-frame">
+        <view class="picture-emoji">{{question.emoji}}</view>
+      </view>
+      <view class="hint-line">💡 {{question.hint}}</view>
+
+      <view class="option-list">
+        <view
+          wx:for="{{question.optionViews}}"
+          wx:key="text"
+          class="word-option {{item.state}}"
+          data-index="{{item.index}}"
+          bindtap="chooseOption"
+        >
+          <view class="option-index">{{index + 1}}</view>
+          <view class="bold">{{item.text}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{feedback}}" class="feedback {{feedback.correct ? 'ok' : 'no'}}">
+        <view class="bold">{{feedback.correct ? '✅ 猜对啦！' : '❌ 再想一想'}}</view>
+        <view class="muted">正确答案：{{feedback.answer}} · {{question.pinyin}}</view>
+        <view class="small" style="margin-top:8rpx;line-height:1.6;">{{feedback.explanation}}</view>
+      </view>
+
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="nextQuestion">
+        {{questionIndex === total ? '查看结果' : '下一题'}}
+      </button>
+      <button class="btn-ghost" style="margin-top:20rpx;" bindtap="useHint">提示（10金币）· 排除错误选项</button>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

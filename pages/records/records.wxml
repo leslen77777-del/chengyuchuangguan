@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">游戏记录</view>
+        <view class="hero-subtitle">最近 50 局本地战绩</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view wx:if="{{records.length === 0}}" class="empty-tip">还没有游戏记录，快去挑战吧。</view>
+    <view wx:for="{{records}}" wx:key="id" class="record-row">
+      <view class="row between">
+        <view>
+          <view class="bold" style="font-size:30rpx;">{{item.title}}</view>
+          <view class="muted">{{item.timeText}} · {{item.detail}}</view>
+        </view>
+        <view class="pill">{{item.win ? '获胜' : '完成'}}</view>
+      </view>
+      <view class="row between" style="margin-top:12rpx;">
+        <view class="red bold">+{{item.score}} 积分</view>
+        <view class="gold bold">+{{item.coins}} 金币</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-ghost" style="margin-top:24rpx;" bindtap="goHome">返回首页</button>
+  <view class="page-bottom"></view>
+</view>

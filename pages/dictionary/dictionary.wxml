@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">全量成语词典</view>
+        <view class="hero-subtitle">30895 条成语 · 拼音 / 注释 / 例句</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <input
+      class="search-input"
+      type="text"
+      value="{{keyword}}"
+      placeholder="输入成语、拼音或释义，如 shouzhu 或 守"
+      bindinput="onInput"
+      confirm-type="search"
+    />
+    <view class="row gap-12" style="margin-top:20rpx;">
+      <view class="chip {{mode === 'all' ? 'chip-active' : ''}}" data-mode="all" bindtap="setMode">全部成语</view>
+      <view class="chip {{mode === 'fav' ? 'chip-active' : ''}}" data-mode="fav" bindtap="setMode">我的收藏</view>
+      <view class="chip" bindtap="goLearning">每日精讲</view>
+    </view>
+    <view class="muted" style="margin-top:18rpx;">按拼音首字母查找（A-Z 全部字母）</view>
+    <view class="initial-grid" style="margin-top:12rpx;">
+      <view
+        wx:for="{{initials}}"
+        wx:key="letter"
+        class="initial-cell {{initial === item.letter ? 'initial-cell-active' : ''}} {{item.count === 0 ? 'initial-cell-disabled' : ''}}"
+        data-initial="{{item.letter}}"
+        bindtap="setInitial"
+      >
+        <view class="initial-letter">{{item.letter === 'ALL' ? '全部' : item.letter}}</view>
+        <view class="initial-count">{{item.count === 0 ? '—' : item.count}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view class="row between">
+      <view class="bold">搜索结果 {{results.length}} 条</view>
+      <view class="muted">{{loadedCount}} / {{totalCount}} 已加载</view>
+    </view>
+    <view class="progress-track" style="margin-top:12rpx;">
+      <view class="progress-fill" style="width:{{loadPercent}}%;"></view>
+    </view>
+    <view wx:if="{{loadingMore}}" class="load-tip">正在后台逐批加载更多成语，边看边加载，不影响使用。</view>
+    <view wx:if="{{loadError}}" class="load-error">{{loadError}}</view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view wx:if="{{results.length === 0}}" class="empty-tip">暂未找到相关成语，换个关键词试试。更多词条正在加载中。</view>
+    <view wx:for="{{results}}" wx:key="word" class="dict-row" data-word="{{item.word}}" bindtap="openDetail">
+      <view class="row between">
+        <view class="bold" style="font-size:32rpx;">{{item.word}}</view>
+        <view class="muted">{{item.pinyin}}</view>
+      </view>
+      <view class="muted" style="margin-top:10rpx;">{{item.shortExplanation}}</view>
+      <view wx:if="{{item.collected}}" class="fav-mark">已收藏</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showDetail && detail}}" class="dialog-mask" bindtap="closeDetail">
+    <view class="dialog-card detail-card" catchtap="noop">
+      <view class="row between">
+        <view class="detail-word">{{detail.word}}</view>
+        <button class="share-mini share-mini-dark" open-type="share">转发</button>
+      </view>
+      <view class="muted">{{detail.pinyin}}</view>
+      <view class="divider"></view>
+      <view class="bold">注释</view>
+      <view class="detail-text">{{detail.explanation}}</view>
+      <view wx:if="{{detail.example}}" class="bold" style="margin-top:20rpx;">例句</view>
+      <view wx:if="{{detail.example}}" class="detail-text">{{detail.example}}</view>
+      <button class="btn-primary" style="margin-top:28rpx;" bindtap="toggleCollect">
+        {{detail.collected ? '取消收藏' : '收藏这个成语'}}
+      </button>
+      <button class="btn-ghost" style="margin-top:16rpx;" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

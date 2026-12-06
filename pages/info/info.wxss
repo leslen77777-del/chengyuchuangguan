@@ -1,0 +1,11 @@
+.paragraph {
+  margin-bottom: 22rpx;
+  color: #6b503d;
+  font-size: 28rpx;
+  line-height: 1.85;
+  text-indent: 2em;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}

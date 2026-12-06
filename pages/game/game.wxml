@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-seal">戏</view>
+    <view class="row between">
+      <view>
+        <view class="hero-title">游戏大厅</view>
+        <view class="hero-subtitle">五种玩法 + 3万条成语词典，点选就能玩</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="kid-tip">👶 小朋友友好：成语填字、看图猜成语、成语消消乐，点一点就能玩</view>
+
+  <view wx:for="{{games}}" wx:key="id" class="card game-card" data-path="{{item.path}}" bindtap="goGame">
+    <view class="row">
+      <view class="game-icon">{{item.icon}}</view>
+      <view style="flex:1;margin-left:24rpx;">
+        <view class="row between">
+          <view class="bold" style="font-size:34rpx;">{{item.title}}</view>
+          <view class="pill">{{item.tag}}</view>
+        </view>
+        <view class="muted" style="margin-top:12rpx;">{{item.desc}}</view>
+      </view>
+    </view>
+    <button class="btn-primary" style="margin-top:28rpx;">{{item.tag === '推荐' ? '立即体验' : '开始游戏'}}</button>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view class="section-title">每日挑战</view>
+    <view class="muted">每天 5 道成语题 + 5 道歇后语题，奖励每天可领一次。</view>
+    <button class="btn-ghost" style="margin-top:24rpx;" bindtap="goDaily">进入今日挑战</button>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view class="section-title">更多玩法 · 即将上线</view>
+    <view class="row wrap gap-12">
+      <view wx:for="{{comingSoon}}" wx:key="*this" class="chip">{{item}}</view>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

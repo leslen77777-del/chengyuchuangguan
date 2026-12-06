@@ -1,0 +1,26 @@
+.game-card {
+  margin-top: 24rpx;
+}
+
+.kid-tip {
+  margin-top: 24rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 18rpx;
+  background: #fff0e0;
+  color: #b45309;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.game-icon {
+  display: flex;
+  width: 100rpx;
+  height: 100rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #c83c32, #e6b85c);
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 700;
+}

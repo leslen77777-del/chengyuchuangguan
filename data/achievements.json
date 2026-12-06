@@ -1,0 +1,9 @@
+[
+  { "id": "first_game", "name": "初次挑战", "condition": "完成第一局游戏", "rewardCoins": 20 },
+  { "id": "chain_newbie", "name": "接龙新手", "condition": "完成 5 局成语接龙", "rewardCoins": 20 },
+  { "id": "chain_master", "name": "接龙高手", "condition": "单局连续接龙 10 次", "rewardCoins": 50 },
+  { "id": "xh_newbie", "name": "歇后语新手", "condition": "完成 5 局歇后语", "rewardCoins": 20 },
+  { "id": "perfect_xh", "name": "百发百中", "condition": "单局歇后语全部答对", "rewardCoins": 50 },
+  { "id": "daily_master", "name": "每日达人", "condition": "完成 7 次每日挑战", "rewardCoins": 50 },
+  { "id": "checkin_7", "name": "坚持不懈", "condition": "连续签到 7 天", "rewardCoins": 100 }
+]

@@ -1,0 +1,28 @@
+.list-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+  line-height: 1.6;
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}
+
+.remove-btn {
+  padding: 8rpx 16rpx;
+  border-radius: 14rpx;
+  background: #f6dad4;
+  color: #b23a30;
+  font-size: 22rpx;
+}
+
+.wrong-row {
+  display: block;
+}
+
+.wrong-row .muted {
+  margin-top: 6rpx;
+}

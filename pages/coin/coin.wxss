@@ -1,0 +1,16 @@
+.bullet-row {
+  position: relative;
+  padding: 14rpx 0 14rpx 28rpx;
+  color: #6b503d;
+  font-size: 27rpx;
+  line-height: 1.7;
+}
+
+.bullet-row::before {
+  position: absolute;
+  left: 0;
+  color: #c83c32;
+  content: "·";
+  font-size: 36rpx;
+  line-height: 1;
+}

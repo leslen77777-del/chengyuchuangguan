@@ -1,0 +1,125 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-seal">字</view>
+    <view class="row between">
+      <view>
+        <view class="hero-title">中华文字大闯关</view>
+        <view class="hero-subtitle">欢迎来到文字知识世界 · {{todayText}}</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between" bindtap="goMine">
+      <view>
+        <view class="bold">Lv.{{level}} {{levelName}}</view>
+        <view class="muted">累计积分 {{score}} · 连续签到 {{continuousDays}} 天</view>
+      </view>
+      <view class="pill">查看成长 →</view>
+    </view>
+    <view class="progress-track" style="margin-top:20rpx;">
+      <view class="progress-fill" style="width:{{levelProgress}}%;"></view>
+    </view>
+    <view class="row between" style="margin-top:20rpx;" bindtap="goCoin">
+      <view class="pill">🪙 金币 {{coins}}</view>
+      <view class="muted">金币说明与获取 →</view>
+    </view>
+  </view>
+
+  <view class="section-title" style="margin-top:32rpx;">快乐学习</view>
+  <view class="learning-entry" bindtap="goLearning">
+    <view class="learning-icon">学</view>
+    <view class="entry-body">
+      <view class="bold">每日成语精讲</view>
+      <view class="muted">30895 条成语 · 拼音注释例句 · 卡片翻看</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="section-title" style="margin-top:32rpx;">开始闯关</view>
+  <view class="kid-tip">👶 小朋友也能玩：全部点选作答，不用打字</view>
+
+  <view class="game-entry" bindtap="goFillBlank">
+    <view class="entry-icon orange">填</view>
+    <view class="entry-body">
+      <view class="bold">成语填字</view>
+      <view class="muted">点选汉字补全成语，最适合小朋友</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="game-entry" bindtap="goPictureQuiz">
+    <view class="entry-icon orange">图</view>
+    <view class="entry-body">
+      <view class="bold">看图猜成语</view>
+      <view class="muted">看表情图猜成语，四选一点一点</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="game-entry" bindtap="goMatchGame">
+    <view class="entry-icon orange">消</view>
+    <view class="entry-body">
+      <view class="bold">成语消消乐</view>
+      <view class="muted">点字块组成语，消完通关超有成就感</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="game-entry" bindtap="goChain">
+    <view class="entry-icon red">成</view>
+    <view class="entry-body">
+      <view class="bold">成语接龙</view>
+      <view class="muted">点选接龙，与电脑比拼积累</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="game-entry" bindtap="goXiehouyu">
+    <view class="entry-icon green">歇</view>
+    <view class="entry-body">
+      <view class="bold">歇后语猜答案</view>
+      <view class="muted">四选一趣味问答，看看你能猜对多少</view>
+    </view>
+    <view class="entry-arrow">→</view>
+  </view>
+
+  <view class="section-title" style="margin-top:32rpx;">每日必做</view>
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goDaily">
+      <view class="quick-icon">每</view>
+      <view class="bold">今日挑战</view>
+      <view class="muted">5成语+5歇后语</view>
+    </view>
+    <view class="quick-item" bindtap="checkIn">
+      <view class="quick-icon">{{checkInDone ? '✓' : '签'}}</view>
+      <view class="bold">{{checkInDone ? '已签到' : '每日签到'}}</view>
+      <view class="muted">{{checkInDone ? '明天再来' : '领 10 金币'}}</view>
+    </view>
+    <view class="quick-item" bindtap="goDictionary">
+      <view class="quick-icon">词</view>
+      <view class="bold">全量词典</view>
+      <view class="muted">3万条可搜</view>
+    </view>
+    <view class="quick-item" bindtap="goCollection">
+      <view class="quick-icon">藏</view>
+      <view class="bold">我的收藏</view>
+      <view class="muted">错题与成语</view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:32rpx;">
+    <view class="row between">
+      <view class="section-title" style="margin-bottom:0;">最近游戏</view>
+      <view class="muted" bindtap="goRecords">全部记录 →</view>
+    </view>
+    <view wx:if="{{recentRecords.length === 0}}" class="empty-tip">还没有游戏记录，快来玩第一局吧。</view>
+    <view wx:for="{{recentRecords}}" wx:key="date" class="record-row">
+      <view class="bold">{{item.title}}</view>
+      <view class="muted">{{item.detail}} · {{item.date}}</view>
+      <view class="red bold">+{{item.score}} 分 / +{{item.coins}} 金币</view>
+    </view>
+  </view>
+  <view class="page-bottom"></view>
+</view>

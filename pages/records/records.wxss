@@ -1,0 +1,8 @@
+.record-row {
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f5ebdb;
+}
+
+.record-row:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="hero-title">金币说明</view>
+        <view class="hero-subtitle">当前金币 {{coins}} · 今日广告奖励 {{adCount}}/5</view>
+      </view>
+      <button class="share-mini" open-type="share">转发</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;">
+    <view class="section-title">金币获取</view>
+    <view wx:for="{{sources}}" wx:key="*this" class="bullet-row">{{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">金币用途</view>
+    <view wx:for="{{uses}}" wx:key="*this" class="bullet-row">{{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">激励视频</view>
+    <view class="muted">完整观看一次激励视频可获得 20 金币，中途关闭不发奖励。广告位 ID 配置后才会显示入口。</view>
+    <button wx:if="{{adEnabled}}" class="btn-primary" style="margin-top:24rpx;" bindtap="watchAd">看广告领 20 金币</button>
+    <view wx:else class="empty-tip">广告暂不可用，不影响其他游戏功能。</view>
+  </view>
+
+  <button class="btn-ghost" style="margin-top:24rpx;" bindtap="goHome">返回首页</button>
+  <view class="page-bottom"></view>
+</view>
